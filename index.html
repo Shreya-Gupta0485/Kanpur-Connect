@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanpur Connect - By Shreya Gupta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=Teko:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-teko { font-family: 'Teko', sans-serif; }
+        html { scroll-behavior: smooth; }
+        .modal-backdrop { background-color: rgba(0, 0, 0, 0.7); }
+        .guide-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .guide-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.2), 0 4px 6px -2px rgba(245, 158, 11, 0.1);
+        }
+        .video-container {
+            position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background: #000;
+        }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .assistant-btn { position: fixed; bottom: 20px; right: 20px; z-index: 100; }
+        .chat-modal { position: fixed; bottom: 90px; right: 20px; width: 90%; max-width: 400px; height: 500px; z-index: 100; transition: transform 0.3s ease-out, opacity 0.3s ease-out; }
+        .chat-bubble-user { background-color: #f59e0b; color: white; }
+        .chat-bubble-ai { background-color: #f1f5f9; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-white/90 backdrop-blur-lg shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-3xl font-bold font-teko text-slate-900 tracking-wider" data-key="nav_title">KANPUR CONNECT</div>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex space-x-8 font-semibold">
+                    <a href="#home" class="text-slate-600 hover:text-slate-900" data-key="nav_home">Home</a>
+                    <a href="#guides" class="text-slate-600 hover:text-slate-900" data-key="nav_guides">Guides</a>
+                    <a href="#about" class="text-slate-600 hover:text-slate-900" data-key="nav_about">About</a>
+                </div>
+                <button id="language-toggle" class="p-2 rounded-full hover:bg-slate-100">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m4.25 16a9.003 9.003 0 006.364-2.636M12 21a9.003 9.003 0 01-6.364-2.636m12.728 0A9 9 0 0012 3v0c-2.485 0-4.733.99-6.364 2.636m12.728 0l-2.828-2.828M3.636 7.636l2.828-2.828m0 0a9 9 0 0112.728 0m-12.728 0L3 5m18 16v-2m-3-3V5m-3 16v-2m-3 3V5" /></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="bg-slate-900 text-white">
+            <div class="container mx-auto px-6 py-24 md:py-32 grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-5xl md:text-7xl font-extrabold font-teko tracking-wide uppercase mb-4" data-key="hero_title">Digital Kanpur, <span class="text-amber-400">Rising Kanpur</span></h1>
+                    <p class="text-lg md:text-xl text-slate-300 mb-8 max-w-lg" data-key="hero_subtitle">A community project by Shreya Gupta to empower the industrial heart of Uttar Pradesh with simple, effective technology guides.</p>
+                    <a href="#guides" class="bg-amber-400 text-slate-900 font-bold py-3 px-8 rounded-full hover:bg-amber-500 transition duration-300" data-key="hero_button">Start Learning</a>
+                </div>
+                <div class="hidden md:block">
+                     <img src="https://placehold.co/600x400/1e293b/f59e0b?text=Kanpur+Connect" class="rounded-lg shadow-2xl" alt="Kanpur Connect Illustration">
+                </div>
+            </div>
+        </section>
+
+        <!-- Guides Section -->
+        <section id="guides" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold font-teko" data-key="guides_title">How-To Guides for Kanpur</h2>
+                    <p class="text-slate-600 mt-2" data-key="guides_subtitle">Select a category to find guides relevant to you.</p>
+                </div>
+                <div class="flex justify-center flex-wrap gap-2 md:gap-4 mb-12">
+                    <button class="filter-btn bg-slate-800 text-white py-2 px-5 rounded-full" data-filter="all" data-key="filter_all">All</button>
+                    <button class="filter-btn bg-white text-slate-700 py-2 px-5 rounded-full border border-slate-200" data-filter="citizen" data-key="filter_citizen">Citizen Services</button>
+                    <button class="filter-btn bg-white text-slate-700 py-2 px-5 rounded-full border border-slate-200" data-filter="business" data-key="filter_business">Business & Industry</button>
+                    <button class="filter-btn bg-white text-slate-700 py-2 px-5 rounded-full border border-slate-200" data-filter="student" data-key="filter_student">Students</button>
+                </div>
+                <div id="guide-gallery" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- About the Founder Section -->
+        <section id="about" class="py-20 bg-white">
+            <div class="container mx-auto px-6 max-w-4xl text-center">
+                <img src="https://placehold.co/150x150/f1f5f9/1e293b?text=SG" alt="Shreya Gupta" class="mx-auto rounded-full shadow-lg mb-6">
+                <h2 class="text-3xl font-bold mb-2 font-teko" data-key="about_title">About the Founder</h2>
+                <h3 class="text-2xl font-bold text-slate-800">Shreya Gupta</h3>
+                <p class="text-slate-600 leading-relaxed mt-4 max-w-2xl mx-auto" data-key="about_text">
+                    Shreya Gupta, a resident of Kanpur, launched 'Kanpur Connect' to empower her city through digital literacy. Recognizing that technology is key to progress in an industrial hub like Kanpur, she developed this platform to provide easy and practical guides for local businesses, students, and citizens, helping them leverage digital tools for growth and convenience.
+                </p>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-10">
+        <div class="container mx-auto px-6 text-center">
+            <p class="font-bold text-white text-lg font-teko">KANPUR CONNECT</p>
+            <p class="text-sm mt-2" data-key="footer_credit">A Project by Shreya Gupta</p>
+        </div>
+    </footer>
+
+    <!-- Guide Modal Structure -->
+    <div id="guide-modal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 hidden">
+        <div class="modal-backdrop fixed inset-0"></div>
+        <div class="modal bg-white rounded-lg shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto relative z-10">
+            <div class="p-6 md:p-8">
+                <div class="flex justify-between items-start">
+                    <h3 id="modal-title" class="text-2xl md:text-3xl font-bold font-teko mb-4"></h3>
+                    <button id="close-modal" class="text-slate-500 hover:text-slate-800 text-4xl leading-none">&times;</button>
+                </div>
+                <div id="modal-video-container" class="video-container mb-6 rounded-lg"></div>
+                <div id="modal-steps" class="space-y-6"></div>
+                <div class="mt-8 text-center"><a id="modal-pdf" href="#" class="bg-slate-800 text-white py-2 px-6 rounded-full hover:bg-slate-900" download>Download PDF</a></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gemini Digital Assistant -->
+    <button id="assistant-toggle-btn" class="assistant-btn bg-amber-400 text-slate-900 w-16 h-16 rounded-full shadow-lg flex items-center justify-center text-3xl">💡</button>
+    
+    <div id="chat-modal" class="chat-modal bg-white rounded-lg shadow-xl flex flex-col hidden">
+        <div class="p-4 border-b flex justify-between items-center bg-slate-50 rounded-t-lg">
+            <h3 class="font-bold text-lg font-teko" data-key="chat_title">💡 DIGITAL SAHAYAK</h3>
+            <button id="close-chat-btn" class="text-slate-500 hover:text-slate-800">&times;</button>
+        </div>
+        <div class="p-2 border-b">
+            <p class="text-xs text-center text-slate-600 mb-2" data-key="chat_persona_prompt">I am a...</p>
+            <div class="flex justify-around">
+                <button class="persona-btn bg-slate-800 text-white text-sm py-1 px-3 rounded-full" data-persona="business" data-key="persona_business">Business Owner</button>
+                <button class="persona-btn bg-slate-200 text-slate-700 text-sm py-1 px-3 rounded-full" data-persona="student" data-key="persona_student">Student</button>
+                <button class="persona-btn bg-slate-200 text-slate-700 text-sm py-1 px-3 rounded-full" data-persona="citizen" data-key="persona_citizen">Citizen</button>
+            </div>
+        </div>
+        <div id="chat-box" class="flex-1 p-4 overflow-y-auto bg-slate-100"></div>
+        <div class="p-4 border-t bg-white">
+            <div class="flex space-x-2">
+                <input type="text" id="chat-input" class="flex-1 border rounded-full px-4 py-2" placeholder="Ask a question...">
+                <button id="chat-send-btn" class="bg-slate-800 text-white rounded-full w-10 h-10 flex-shrink-0 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 1.414L10.586 9H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clip-rule="evenodd" /></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const languageData = {
+            en: { nav_title: "KANPUR CONNECT", nav_home: "Home", nav_guides: "Guides", nav_about: "About", hero_title: "Digital Kanpur, Rising Kanpur", hero_subtitle: "A community project by Shreya Gupta to empower the industrial heart of Uttar Pradesh with simple, effective technology guides.", hero_button: "Start Learning", about_title: "About the Founder", about_text: "Shreya Gupta, a resident of Kanpur, launched 'Kanpur Connect' to empower her city through digital literacy. Recognizing that technology is key to progress in an industrial hub like Kanpur, she developed this platform to provide easy and practical guides for local businesses, students, and citizens, helping them leverage digital tools for growth and convenience.", guides_title: "How-To Guides for Kanpur", guides_subtitle: "Select a category to find guides relevant to you.", filter_all: "All", filter_citizen: "Citizen Services", filter_business: "Business & Industry", filter_student: "Students", footer_credit: "A Project by Shreya Gupta", view_guide_button: "View Guide", modal_step: "Step", chat_title: "💡 DIGITAL SAHAYAK", chat_persona_prompt: "I am a...", persona_business: "Business Owner", persona_student: "Student", persona_citizen: "Citizen" },
+            hi: { nav_title: "कानपुर कनेक्ट", nav_home: "होम", nav_guides: "गाइड्स", nav_about: "संस्थापक के बारे में", hero_title: "डिजिटल कानपुर, प्रगतिशील कानपुर", hero_subtitle: "श्रेया गुप्ता द्वारा एक सामुदायिक परियोजना जो उत्तर प्रदेश के औद्योगिक केंद्र को सरल, प्रभावी प्रौद्योगिकी गाइड के साथ सशक्त बनाने के लिए है।", hero_button: "सीखना शुरू करें", about_title: "संस्थापक के बारे में", about_text: "कानपुर की निवासी श्रेया गुप्ता ने अपने शहर को डिजिटल साक्षरता के माध्यम से सशक्त बनाने के लिए 'कानपुर कनेक्ट' की शुरुआत की। यह पहचानते हुए कि कानपुर जैसे औद्योगिक केंद्र में प्रगति के लिए प्रौद्योगिकी महत्वपूर्ण है, उन्होंने स्थानीय व्यवसायों, छात्रों और नागरिकों के लिए विकास और सुविधा के लिए डिजिटल उपकरणों का लाभ उठाने में मदद करने के लिए आसान और व्यावहारिक गाइड प्रदान करने के लिए इस मंच को विकसित किया।", guides_title: "कानपुर के लिए गाइड्स", guides_subtitle: "अपने लिए प्रासंगिक गाइड खोजने के लिए एक श्रेणी चुनें।", filter_all: "सभी", filter_citizen: "नागरिक सेवाएं", filter_business: "व्यापार और उद्योग", filter_student: "छात्र", footer_credit: "एक प्रोजेक्ट श्रेया गुप्ता द्वारा", view_guide_button: "गाइड देखें", modal_step: "स्टेप", chat_title: "💡 डिजिटल सहायक", chat_persona_prompt: "मैं एक...", persona_business: "व्यापारी", persona_student: "छात्र", persona_citizen: "नागरिक" }
+        };
+
+        const guides = [
+            { id: 1, category: 'citizen', videoId: 'pCVe6iEAgd4', title_en: 'Pay Electricity Bill Online', title_hi: 'बिजली का बिल ऑनलाइन भरें', icon: '⚡️', steps_en: ['Visit the UPPCL official website.', 'Enter your account number and captcha.', 'View your bill and choose a payment method.', 'Complete the payment and download the receipt.'], steps_hi: ['UPPCL की आधिकारिक वेबसाइट पर जाएं।', 'अपना खाता नंबर और कैप्चा दर्ज करें।', 'अपना बिल देखें और भुगतान विधि चुनें।', 'भुगतान पूरा करें और रसीद डाउनलोड करें।'] },
+            { id: 2, category: 'business', videoId: 'fH859cWeuLM', title_en: 'List Business on IndiaMART', title_hi: 'IndiaMART पर व्यापार लिस्ट करें', icon: '📈', steps_en: ['Go to the IndiaMART seller registration page.', 'Enter your business name and contact details.', 'Select your product categories.', 'Complete your business profile to start getting inquiries.'], steps_hi: ['IndiaMART के विक्रेता पंजीकरण पृष्ठ पर जाएं।', 'अपने व्यवसाय का नाम और संपर्क विवरण दर्ज करें।', 'अपने उत्पाद श्रेणियों का चयन करें।', 'पूछताछ प्राप्त करने के लिए अपनी व्यावसायिक प्रोफ़ाइल पूरी करें।'] },
+            { id: 3, category: 'student', videoId: 'LpO77_Xpo6c', title_en: 'Apply for UP Scholarship', title_hi: 'UP स्कॉलरशिप के लिए आवेदन करें', icon: '🎓', steps_en: ['Visit the UP Scholarship portal (scholarship.up.gov.in).', 'Register as a new student with your details.', 'Fill the application form carefully.', 'Upload required documents and submit the final form.'], steps_hi: ['UP स्कॉलरशिप पोर्टल (scholarship.up.gov.in) पर जाएं।', 'अपने विवरण के साथ एक नए छात्र के रूप में पंजीकरण करें।', 'आवेदन पत्र को ध्यान से भरें।', 'आवश्यक दस्तावेज अपलोड करें और अंतिम फॉर्म जमा करें।'] },
+            { id: 4, category: 'citizen', videoId: 'dk7eIZIEPH0', title_en: 'Book UPSRTC Bus Ticket', title_hi: 'UPSRTC बस टिकट बुक करें', icon: '🚌', steps_en: ['Visit the official UPSRTC website.', 'Enter your departure and destination cities.', 'Choose your bus and seat.', 'Pay online to confirm your ticket.'], steps_hi: ['UPSRTC की आधिकारिक वेबसाइट पर जाएं।', 'अपने प्रस्थान और गंतव्य शहरों को दर्ज करें।', 'अपनी बस और सीट चुनें।', 'अपने टिकट की पुष्टि के लिए ऑनलाइन भुगतान करें।'] },
+            { id: 5, category: 'business', videoId: 'WmXNia3dB_I', title_en: 'Accept UPI Payments', title_hi: 'UPI पेमेंट स्वीकार करें', icon: '💳', steps_en: ['Download a business app like "Paytm Business".', 'Link your bank account securely.', 'Find and print your unique QR code.', 'Get instant notifications for payments received.'], steps_hi: ['"Paytm Business" जैसा व्यावसायिक ऐप डाउनलोड करें।', 'अपने बैंक खाते को सुरक्षित रूप से लिंक करें।', 'अपना अनूठा QR कोड ढूंढें और प्रिंट करें।', 'प्राप्त भुगतानों के लिए तत्काल सूचनाएं प्राप्त करें।'] },
+            { id: 6, category: 'citizen', videoId: 'XQUaQpoF8xE', title_en: 'Use Google Maps for Navigation', title_hi: 'नेविगेशन के लिए गूगल मैप्स का प्रयोग करें', icon: '🗺️', steps_en: ['Open the Google Maps app.', 'Enter your destination in the search bar.', 'Tap "Directions" and choose your mode of transport.', 'Follow the real-time voice guidance.'], steps_hi: ['गूगल मैप्स ऐप खोलें।', 'सर्च बार में अपना गंतव्य दर्ज करें।', '"दिशा-निर्देश" पर टैप करें और अपना परिवहन का तरीका चुनें।', 'वास्तविक समय के वॉयस गाइडेंस का पालन करें।'] },
+            { id: 7, category: 'student', videoId: 'WFVGm02yCOQ', title_en: 'Find Government Jobs', title_hi: 'सरकारी नौकरियां खोजें', icon: '💼', steps_en: ['Visit a website like "Sarkari Result".', 'Look for the "Latest Jobs" section.', 'Click on a job to read the details and eligibility.', 'Follow the link to apply online.'], steps_hi: ['"सरकारी रिजल्ट" जैसी वेबसाइट पर जाएं।', '"नवीनतम नौकरियां" अनुभाग देखें।', 'विवरण और पात्रता पढ़ने के लिए नौकरी पर क्लिक करें।', 'ऑनलाइन आवेदन करने के लिए लिंक का पालन करें।'] },
+            { id: 8, category: 'business', videoId: 'OYYnZvctNEY', title_en: 'Register for a PF Account', title_hi: 'PF खाते के लिए पंजीकरण करें', icon: '🏦', steps_en: ['Visit the EPFO portal.', 'Activate your Universal Account Number (UAN).', 'Log in to view your passbook and manage your account.', 'Link your Aadhaar and bank details.'], steps_hi: ['EPFO पोर्टल पर जाएं।', 'अपना यूनिवर्सल अकाउंट नंबर (UAN) सक्रिय करें।', 'अपनी पासबुक देखने और अपना खाता प्रबंधित करने के लिए लॉग इन करें।', 'अपना आधार और बैंक विवरण लिंक करें।'] },
+            { id: 9, category: 'citizen', videoId: 'oNqfos39yPA', title_en: 'Apply for Driving License', title_hi: 'ड्राइविंग लाइसेंस के लिए आवेदन करें', icon: '🚗', steps_en: ['Visit the Parivahan Sewa website.', 'Select your state and apply for a Learner License.', 'Fill the form and upload your documents.', 'Pay the fee and book a slot for the test.'], steps_hi: ['परिवहन सेवा वेबसाइट पर जाएं।', 'अपना राज्य चुनें और लर्नर लाइसेंस के लिए आवेदन करें।', 'फॉर्म भरें और अपने दस्तावेज़ अपलोड करें।', 'शुल्क का भुगतान करें और टेस्ट के लिए एक स्लॉट बुक करें।'] },
+            { id: 10, category: 'citizen', videoId: 'PzU82aXA_Jk', title_en: 'Use the DigiLocker App', title_hi: 'डिजीलॉकर ऐप का उपयोग करें', icon: '📄', steps_en: ['Download DigiLocker from the Play Store.', 'Sign up with your Aadhaar number.', 'Access digital copies of your official documents like Aadhaar, PAN, and Driving License.', 'Present these digital documents as valid proof.'], steps_hi: ['प्ले स्टोर से डिजीलॉकर डाउनलोड करें।', 'अपने आधार नंबर से साइन अप करें।', 'अपने आधिकारिक दस्तावेजों जैसे आधार, पैन और ड्राइविंग लाइसेंस की डिजिटल प्रतियां प्राप्त करें।', 'इन डिजिटल दस्तावेजों को वैध प्रमाण के रूप में प्रस्तुत करें।'] },
+        ];
+
+        document.addEventListener('DOMContentLoaded', () => {
+            let currentLang = 'en';
+            const guideGallery = document.getElementById('guide-gallery');
+            const languageToggle = document.getElementById('language-toggle');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const modal = document.getElementById('guide-modal');
+            const closeModalBtn = document.getElementById('close-modal');
+            const modalBackdrop = document.querySelector('.modal-backdrop');
+            const modalVideoContainer = document.getElementById('modal-video-container');
+            const assistantToggleBtn = document.getElementById('assistant-toggle-btn');
+            const chatModal = document.getElementById('chat-modal');
+            const closeChatBtn = document.getElementById('close-chat-btn');
+            const chatBox = document.getElementById('chat-box');
+            const chatInput = document.getElementById('chat-input');
+            const chatSendBtn = document.getElementById('chat-send-btn');
+            const personaBtns = document.querySelectorAll('.persona-btn');
+            let activePersona = 'business';
+            let chatHistory = [];
+
+            async function callGeminiAPI(prompt) {
+                const apiKey = "AIzaSyBUKX-pQEni94zhRo9q6_bwD82aqJ07SzQ"; // Shreya needs to add her API key here
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                chatHistory.push({ role: "user", parts: [{ text: prompt }] });
+                const payload = { contents: chatHistory };
+                try {
+                    const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                    if (!response.ok) throw new Error(`API error: ${response.statusText}`);
+                    const result = await response.json();
+                    const text = result.candidates[0].content.parts[0].text;
+                    chatHistory.push({ role: "model", parts: [{ text: text }] });
+                    return text;
+                } catch (error) {
+                    console.error("Gemini API call failed:", error);
+                    return "Sorry, I'm having trouble connecting. Please try again later.";
+                }
+            }
+            
+            function addMessageToChat(message, sender) {
+                const bubble = document.createElement('div');
+                bubble.className = `w-fit max-w-xs md:max-w-sm rounded-lg px-4 py-2 mb-2 ${sender === 'user' ? 'chat-bubble-user self-end' : 'chat-bubble-ai self-start'}`;
+                bubble.textContent = message;
+                chatBox.appendChild(bubble);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+
+            async function handleSendMessage() {
+                const userInput = chatInput.value.trim();
+                if (!userInput) return;
+                addMessageToChat(userInput, 'user');
+                chatInput.value = '';
+                addMessageToChat('Thinking...', 'ai-loading');
+                const personaPrompts = {
+                    business: "You are a helpful assistant for a small industrial business owner in Kanpur, India. Provide practical, local advice.",
+                    student: "You are a friendly tutor for a student in Kanpur, India. Explain concepts clearly and simply.",
+                    citizen: "You are an advisor for a citizen in Kanpur, India. Provide clear instructions for government and city services."
+                };
+                const fullPrompt = `${personaPrompts[activePersona]} The user's question is: ${userInput}`;
+                const aiResponse = await callGeminiAPI(fullPrompt);
+                const loadingBubble = chatBox.querySelector('.chat-bubble-ai:last-child');
+                if (loadingBubble && loadingBubble.textContent === 'Thinking...') loadingBubble.remove();
+                addMessageToChat(aiResponse, 'ai');
+            }
+
+            assistantToggleBtn.addEventListener('click', () => chatModal.classList.toggle('hidden'));
+            closeChatBtn.addEventListener('click', () => chatModal.classList.add('hidden'));
+            chatSendBtn.addEventListener('click', handleSendMessage);
+            chatInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') handleSendMessage(); });
+
+            personaBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    personaBtns.forEach(b => { b.classList.remove('bg-slate-800', 'text-white'); b.classList.add('bg-slate-200', 'text-slate-700'); });
+                    btn.classList.add('bg-slate-800', 'text-white');
+                    activePersona = btn.dataset.persona;
+                    chatHistory = [];
+                    chatBox.innerHTML = '';
+                });
+            });
+
+            function populateGuides(filter = 'all') {
+                guideGallery.innerHTML = '';
+                const filteredGuides = filter === 'all' ? guides : guides.filter(g => g.category === filter);
+                filteredGuides.forEach(guide => {
+                    const card = document.createElement('div');
+                    const title = currentLang === 'en' ? guide.title_en : guide.title_hi;
+                    card.className = 'guide-card bg-white rounded-lg shadow-md border border-slate-200 p-6 flex flex-col items-start text-left cursor-pointer';
+                    card.innerHTML = `
+                        <div class="text-3xl mb-4">${guide.icon}</div>
+                        <h3 class="text-lg font-bold text-slate-900 flex-grow">${title}</h3>
+                        <button class="view-guide-btn mt-4 text-amber-500 font-semibold" data-guide-id="${guide.id}">${languageData[currentLang].view_guide_button} &rarr;</button>
+                    `;
+                    card.addEventListener('click', () => openModal(guide.id));
+                    guideGallery.appendChild(card);
+                });
+            }
+
+            function changeLanguage(lang) {
+                currentLang = lang;
+                document.documentElement.lang = lang;
+                document.querySelectorAll('[data-key]').forEach(el => { const key = el.getAttribute('data-key'); if (languageData[lang][key]) el.textContent = languageData[lang][key]; });
+                document.querySelectorAll('[data-key-placeholder]').forEach(el => { const key = el.getAttribute('data-key-placeholder'); if (languageData[lang][key]) el.placeholder = languageData[lang][key]; });
+                const activeFilter = document.querySelector('.filter-btn.bg-slate-800').dataset.filter;
+                populateGuides(activeFilter);
+            }
+
+            function openModal(guideId) {
+                const guide = guides.find(g => g.id == guideId);
+                if (!guide) return;
+                const title = currentLang === 'en' ? guide.title_en : guide.title_hi;
+                const steps = currentLang === 'en' ? guide.steps_en : guide.steps_hi;
+                document.getElementById('modal-title').textContent = title;
+                if (guide.videoId) {
+                    modalVideoContainer.innerHTML = `<iframe class="w-full h-full rounded-lg" src="https://www.youtube.com/embed/${guide.videoId}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+                } else {
+                    modalVideoContainer.innerHTML = `<img src="https://placehold.co/1280x720/e2e8f0/1e293b?text=Video+Not+Available" alt="Video placeholder" class="w-full rounded-lg bg-slate-200">`;
+                }
+                const stepsContainer = document.getElementById('modal-steps');
+                stepsContainer.innerHTML = '';
+                steps.forEach((step, index) => {
+                    stepsContainer.innerHTML += `<div class="flex items-start"><div class="flex-shrink-0 bg-slate-800 text-white rounded-full h-8 w-8 flex items-center justify-center font-bold mr-4">${index + 1}</div><div><h4 class="font-bold text-lg">${languageData[currentLang].modal_step} ${index + 1}</h4><p class="text-slate-600">${step}</p></div></div>`;
+                });
+                modal.classList.remove('hidden');
+            }
+
+            function closeModal() {
+                modal.classList.add('hidden');
+                modalVideoContainer.innerHTML = '';
+            }
+            
+            languageToggle.addEventListener('click', () => { changeLanguage(currentLang === 'en' ? 'hi' : 'en'); });
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => { b.classList.remove('bg-slate-800', 'text-white'); b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200'); });
+                    btn.classList.add('bg-slate-800', 'text-white');
+                    btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                    populateGuides(btn.dataset.filter);
+                });
+            });
+            
+            closeModalBtn.addEventListener('click', closeModal);
+            modalBackdrop.addEventListener('click', closeModal);
+
+            changeLanguage('en');
+        });
+    </script>
+</body>
+</html>
+
